@@ -1,0 +1,92 @@
+/* Original Create Recovery button styles, preserved. */
+.crc-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  color: var(--n900);
+  background: none;
+  box-shadow: none;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .2s;
+}
+.crc-btn-label, .crc-btn-icon {
+  position: relative;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--n900);
+  border-radius: 99px;
+  background: #fffc;
+  transition: background-color .3s, border-color .3s, color .3s;
+}
+.crc-btn-label { isolation: isolate; padding: 0 28px; white-space: nowrap; }
+.crc-btn-label::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--b500);
+  transform: translateY(101%);
+  transition: transform .45s var(--ease);
+}
+.crc-btn-icon { width: 52px; flex: none; }
+.crc-btn-icon svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  transition: transform .3s ease-out;
+}
+.crc-btn-icon svg + svg { transform: translate(-28px, 28px); }
+.crc-btn:hover .crc-btn-label::before, .crc-btn:focus-visible .crc-btn-label::before { transform: none; }
+.crc-btn:hover .crc-btn-icon, .crc-btn:focus-visible .crc-btn-icon { background: var(--b500); }
+.crc-btn:hover .crc-btn-icon svg:first-child, .crc-btn:focus-visible .crc-btn-icon svg:first-child { transform: translate(28px, -28px); }
+.crc-btn:hover .crc-btn-icon svg + svg, .crc-btn:focus-visible .crc-btn-icon svg + svg { transform: none; }
+.crc-btn:active { transform: scale(.98); }
+.crc-btn:disabled { opacity: .5; cursor: not-allowed; }
+.crc-btn.small { font-size: 11px; }
+.crc-btn.small .crc-btn-label, .crc-btn.small .crc-btn-icon { height: 42px; }
+.crc-btn.small .crc-btn-label { padding: 0 20px; }
+.crc-btn.small .crc-btn-icon { width: 42px; }
+.crc-btn.inverse { color: #fff; }
+.crc-btn.inverse .crc-btn-label, .crc-btn.inverse .crc-btn-icon { border-color: #fffc; background: #ffffff0d; }
+.crc-btn.inverse:hover, .crc-btn.inverse:focus-visible { color: var(--n900); }
+.crc-btn.inverse:hover .crc-btn-label, .crc-btn.inverse:hover .crc-btn-icon,
+.crc-btn.inverse:focus-visible .crc-btn-label, .crc-btn.inverse:focus-visible .crc-btn-icon { border-color: var(--n900); }
+.crc-btn.inverse:hover .crc-btn-icon, .crc-btn.inverse:focus-visible .crc-btn-icon { background: var(--b500); }
+.phone-link { display: inline-flex; align-items: center; gap: 14px; color: var(--n900); }
+.phone-link strong { font-family: "Plus Jakarta Sans", sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -.025em; white-space: nowrap; }
+.phone-circle {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  border: 1px solid #1c1c201a;
+  border-radius: 50%;
+  color: var(--n900);
+  background: #f3f3f5;
+  transition: transform .3s, background .3s, border-color .3s;
+}
+.phone-circle svg { width: 23px; height: 23px; stroke-width: 1.7; }
+.phone-link:hover { color: var(--b700); }
+.phone-link:hover .phone-circle { transform: scale(1.06); border-color: var(--b300); background: var(--b50); }
+.phone-link.inverse { color: #fff; }
+.phone-link.inverse .phone-circle { border-color: #ffffff30; color: #fff; background: #ffffff12; }
+.phone-link.inverse:hover { color: var(--b300); }
+.phone-link.inverse:hover .phone-circle { border-color: var(--b500); color: var(--n900); background: var(--b500); }
+
